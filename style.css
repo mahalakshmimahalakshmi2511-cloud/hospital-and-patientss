@@ -1,0 +1,1068 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* COLOR VARIABLES */
+:root{
+    --nav-bg: rgba(255,255,255,0.15);
+    --text-color: #ffffff;
+    --card-bg: rgba(255,255,255,0.18);
+    --btn-bg: #0077ff;
+    --btn-text: white;
+
+}
+
+.dark-mode{
+    --nav-bg: rgba(0,0,0,0.6);
+    --text-color: gold;
+    --card-bg: rgba(0,0,0,0.5);
+    --btn-bg: gold;
+    --btn-text: black;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden !important;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+section, .card, .box, .form-box {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+}
+
+a, i {
+    color: var(--text-color);
+}
+
+button.primary {
+    background: var(--primary-color);
+}
+
+
+
+/* DARK BUTTON */
+.dark-btn{
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: 0.3s;
+}
+.dark-btn:hover{
+    transform: scale(1.2);
+}
+.dark-btn i{
+    color: var(--text-color);
+}
+
+/* BACKGROUND */
+.home{
+    width:100%;
+    height:100%;
+    background:url('home.jpg') center/cover no-repeat;
+    background-color:rgba(0,0,0,0.45);
+    background-blend-mode:overlay;
+    background-attachment:fixed;
+}
+
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    padding:18px 60px;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--nav-bg);
+    backdrop-filter:blur(12px);
+    z-index:40;
+    transition:0.3s;
+}
+
+/* LOGO */
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    color:var(--text-color);
+}
+
+/* NAV LINKS */
+.nav-links{
+    display:flex;
+    gap:20px;
+    transition:0.3s ease;
+}
+
+.nav-links a{
+    color:block;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.nav-links a:hover{
+    color:#00d4ff;
+}
+
+/* MENU BUTTON — ALWAYS SHOW NOW */
+.menu-btn{
+    display:block;
+    background:none;
+    border:none;
+    font-size:32px;
+    color:var(--text-color);
+    cursor:pointer;
+    margin-left:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .nav-links{
+        position:absolute;
+        top:80px;
+        right:-300px;
+        width:250px;
+        padding:20px;
+        background:var(--nav-bg);
+        flex-direction:column;
+        gap:15px;
+        border-radius:12px;
+        transition:0.3s;
+    }
+
+    .nav-links.show{
+        right:20px;
+    }
+}
+
+
+/* HOME */
+.home{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding-top:120px;
+    gap:50px;
+    overflow: hidden;
+}
+
+/* IMAGE SLIDER */
+.imageSwiper{
+    width:40%;
+}
+.imageSwiper img{
+    width:100%;
+    border-radius:25px;
+    box-shadow:0 0 18px rgba(0,0,0,0.4);
+}
+
+
+/* TEXT SLIDER */
+.textSwiper{
+    width:40%;
+
+}
+.textSwiper h1{
+    font-size:42px;
+    margin-bottom:15px;
+    color: white;
+}
+.textSwiper p{
+    font-size:20px;
+    opacity:0.9;
+    color: white;
+}
+/* -------------------- MEDIA QUERY -------------------- */
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+    .navbar {
+        padding: 10px 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    /* NAV LINKS – MOBILE DROPDOWN */
+    .nav-links {
+        position: absolute;
+        top: 65px;
+        right: -100%;
+        width: 200px;
+        background:black;
+        color: fff;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        border-radius: 10px;
+        transition: 0.4s ease;
+    }
+
+    /* SHOW MENU CLASS (JS WILL ADD THIS) */
+    .nav-links.show {
+        right: 10px;
+    }
+
+    .nav-links a {
+        font-size: 16px;
+    }
+
+    /* MENU BUTTON VISIBLE */
+    .menu-btn {
+        display: block;
+        font-size: 22px;
+    }
+
+    /* HIDE MENU BUTTON ON BIG SCREEN */
+    @media (min-width: 769px) {
+        .menu-btn {
+            display: none;
+        }
+    }
+
+    /* DARK MODE BUTTON ADJUST */
+    .dark-btn {
+        font-size: 18px;
+        padding: 8px;
+    }
+
+    /* HOME SECTION */
+    .home {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    /* IMAGE SLIDER */
+    .imageSwiper,
+    .textSwiper {
+        width: 100%;
+        height: auto;
+    }
+
+    .imageSwiper img {
+        height: 250px;
+        object-fit: cover;
+    }
+
+    /* TEXT SLIDER */
+    .textSwiper h1 {
+        font-size: 22px;
+    }
+
+    .textSwiper p {
+        font-size: 14px;
+    }
+}
+
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 16px;
+    }
+
+    .imageSwiper img {
+        height: 200px;
+    }
+
+    .textSwiper h1 {
+        font-size: 20px;
+    }
+
+    .textSwiper p {
+        font-size: 13px;
+    }
+}
+
+
+
+/* FORM SECTION */
+/* =============================
+   ADD PATIENT SECTION (RESPONSIVE + HOVER)
+============================= */
+
+/* Main section wrapper */
+.add {
+    background: url('hos2.jpg') center/cover;
+    min-height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    background-blend-mode: overlay;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background-attachment: fixed;
+}
+
+/* Form box */
+#add .form-section {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.12);
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    animation: fadeIn 0.8s ease;
+}
+
+/* Heading */
+#add .form-section h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 30px;
+}
+
+/* Grid Form */
+#patientForm {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+/* Inputs and select */
+#patientForm input,
+#patientForm select {
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+    transition: 0.3s;
+}
+
+/* Hover effect */
+#patientForm input:hover,
+#patientForm select:hover {
+    background: #ffffff;
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(0,255,255,0.4);
+}
+
+/* Focus effect */
+#patientForm input:focus,
+#patientForm select:focus {
+    border: 2px solid #00ccff;
+    background: #fff;
+}
+
+/* Button */
+#patientForm button {
+    grid-column: span 2;
+    padding: 14px;
+    font-size: 18px;
+    border: none;
+    background: #2196F3;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button Hover */
+#patientForm button:hover {
+    transform: translateY(-4px) scale(1.05);
+    background: #0d8ae8;
+    box-shadow: 0 0 15px rgba(0,153,255,0.7);
+}
+
+/* Message */
+#msg {
+    text-align: center;
+    padding-top: 15px;
+    font-size: 18px;
+    color: #00ffee;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(40px); }
+    to   { opacity:1; transform: translateY(0); }
+}
+
+/* ======================================
+   RESPONSIVE MEDIA QUERIES
+====================================== */
+
+/* Tablets & medium screens */
+@media screen and (max-width: 850px) {
+    #patientForm {
+        grid-template-columns: 1fr;
+    }
+    #patientForm button {
+        grid-column: span 1;
+    }
+}
+
+/* Mobile devices */
+@media screen and (max-width: 480px) {
+    #add .form-section {
+        padding: 25px;
+    }
+    #add .form-section h1 {
+        font-size: 24px;
+    }
+    #patientForm input,
+    #patientForm select {
+        font-size: 14px;
+        padding: 12px;
+    }
+    #patientForm button {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+
+
+
+/* ADMIT SECTION */
+/* Outer section full screen center */
+.discharge{
+    background: url('hos5.jpg') center/cover;
+    min-height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    background-blend-mode: overlay;
+    padding: 80px 20px;  /* FIXED */
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#admit {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 80% width + 80% height box with background image */
+
+.form-container h1 {
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+/* Form inputs */
+#admitForm input,
+#admitForm select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+}
+
+#admitForm button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#admitForm button:hover {
+    background: #005fcc;
+}
+
+#admitMsg {
+    margin-top: 10px;
+    color: #fff;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .bg-box {
+        width: 95%;
+        height: 85%;
+    }
+    .form-container {
+        width: 90%;
+    }
+}
+
+
+/* ===== Doctors Section ===== */
+/* Doctors Section */
+.doctors-section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Grid */
+.doctor-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Doctor Card */
+.doctor-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: .3s;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Image */
+.doctor-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Name */
+.doctor-card h2 {
+    font-size: 20px;
+    margin: 8px 0;
+    color: #000;
+}
+
+/* Specialization */
+.spec {
+    font-size: 16px;
+    color: #000;
+}
+
+/* Divider */
+.line {
+    width: 60%;
+    height: 2px;
+    background: #63c7ff;
+    margin: 10px auto;
+}
+
+
+/* ⭐ Star rating style */
+.stars {
+    margin: 10px 0;
+}
+
+.stars i {
+    color: #ffd700;  /* gold star */
+    margin: 0 2px;
+    font-size: 18px;
+    transition: 0.3s ease-in-out;
+}
+
+/* Hover effect: stars glow */
+.doctor-card:hover .stars i {
+    color: #fff;
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffda5c;
+}
+
+
+/* ✨ Doctor card hover animation */
+.doctor-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform .35s, box-shadow .35s, background .35s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+
+/* ✨ Fade-up animation on scroll */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .7s ease;
+}
+
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+/* Experience */
+.info {
+    font-size: 14px;
+    color: #000;
+}
+
+/* ===========================
+   APPOINTMENT SECTION
+=========================== */
+/* APPOINTMENT SECTION */
+#appointment {
+    width: 100%;
+    height: 100vh;
+    background: url('hos3.jpg') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    background-attachment: fixed;
+}
+
+/* Dark overlay */
+#appointment::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+}
+
+/* ONE MAIN BOX (Heading + Form inside) */
+.appoint-box {
+    position: relative;
+    width: 420px;
+    background: rgba(255,255,255,0.12);
+    padding: 35px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 25px rgba(255,255,255,0.15);
+    animation: fadeIn 0.8s ease;
+}
+
+/* Heading inside the box */
+.appoint-box h1 {
+    color: #fff;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* Form */
+#appointForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Inputs */
+#appointForm input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: rgba(255,255,255,0.85);
+    transition: 0.3s;
+}
+
+#appointForm input:hover {
+    background: #ffffff;
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(0,255,255,0.4);
+}
+
+#appointForm input:focus {
+    border: 2px solid #00ccff;
+}
+
+/* Button */
+#appointForm button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    background: #0099ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#appointForm button:hover {
+    background: #007acc;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 12px rgba(0,153,255,0.7);
+}
+
+/* Message */
+#appointMsg {
+    text-align: center;
+    margin-top: 15px;
+    color: #00ffee;
+    font-size: 18px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media(max-width: 480px) {
+    .appoint-box {
+        width: 95%;
+        padding: 25px;
+    }
+    .appoint-box h1 {
+        font-size: 26px;
+    }
+}
+
+/* BILL SECTION */
+.bill{
+    width: 100%;
+    min-height: 70vh;
+    background: url('hos2.jpg') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+    background-attachment: fixed;
+}
+
+.bill::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+}
+
+/* BILL FORM */
+#billForm {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 380px;
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* INPUT STYLING */
+#billForm input {
+    padding: 14px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    background: rgba(255,255,255,0.85);
+    transition: 0.3s ease;
+}
+.bill #bill h1{
+    margin-bottom: 50px;
+    font-size: 30px;
+}
+
+/* INPUT HOVER */
+#billForm input:hover {
+    background: rgba(255,255,255,1);
+    transform: translateY(-2px);
+}
+
+/* INPUT FOCUS */
+#billForm input:focus {
+    outline: none;
+    box-shadow: 0 0 10px gold;
+    background: #fff;
+}
+
+/* BUTTON */
+#billForm button {
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    background: skyblue;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+/* BUTTON HOVER EFFECT */
+#billForm button:hover {
+    background: #ffcf33;
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px gold;
+}
+
+/* BILL OUTPUT BOX */
+.bill-box{
+    margin-top:20px;
+    padding:20px;
+    background:var(--card-bg);
+    border-radius:14px;
+    font-size:20px;
+    display:none;
+    line-height:32px;
+    position: relative;
+    z-index: 2;
+    transition: 0.3s;
+}
+
+.bill-box:hover{
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* DARK MODE FIX */
+.dark-mode #billForm {
+    background: rgba(255,255,255,0.08);
+}
+
+.dark-mode #billForm input {
+    background: rgba(255,255,255,0.18);
+    color: gold;
+}
+
+.dark-mode #billForm input:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.dark-mode #billForm button {
+    background: lightblue;
+}
+
+.dark-mode .bill-box{
+    background: rgba(0,0,0,0.55);
+    color: white;
+}
+
+/* ---------- BILL FORM RESPONSIVE ---------- */
+@media (max-width: 600px) {
+
+    .bill {
+        padding: 20px;
+    }
+
+    #billForm {
+        width: 100%;
+        padding: 25px;
+    }
+
+    #billForm input,
+    #billForm button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    #bill h1 {
+        font-size: 22px;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .bill-box {
+        margin-top: 20px;
+        padding: 15px;
+        font-size: 16px;
+    }
+}
+
+
+
+/* ===========================
+   SEARCH PATIENT SECTION
+=========================== */
+
+#search.section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 80px 20px;  /* FIXED */
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+    background: url("hos5.jpg") center/cover no-repeat;
+}
+
+/* Background overlay */
+#search.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 25, 45, 0.75);
+    backdrop-filter: blur(3px);
+    z-index: 0;
+}
+
+#search .section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.search-box input {
+    width: 50%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-btn {
+    padding: 14px 20px;
+    background: #00a8ff;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.search-btn:hover {
+    background: #0090dd;
+}
+
+/* Filter */
+.filter-box {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.filter-box select {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+/* Table */
+.results-table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.results-table th {
+    background: rgba(0, 168, 255, 0.7);
+    padding: 14px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.results-table td {
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Hover effect on table rows */
+.results-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.01);
+    transition: .2s;
+}
+
+/* Fade Animation */
+.fade-up {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.5s;
+}
+
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .search-box {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .results-table th,
+    .results-table td {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Home</title>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo"><i class="fa-solid fa-hospital"></i> H-Med Care</div>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#add">Add Patients</a>
+            <a href="#admit">Admit / Discharge</a>
+            <a href="#doctors">Doctors List</a>
+            <a href="#appointment">Appointments</a>
+            <a href="#bill">Generate Bill</a>
+            <a href="#search">Search Patients</a>
+        </nav>
+
+        <!-- DARK MODE BUTTON -->
+        <button class="dark-btn" id="darkBtn">
+            <i id="darkIcon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- MENU BUTTON -->
+        <button class="menu-btn" id="menuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section class="home" id="home">
+
+        <!-- IMAGE SLIDER -->
+        <div class="swiper imageSwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="hos4.jpg"></div>
+                <div class="swiper-slide"><img src="hos3.jpg"></div>
+                <div class="swiper-slide"><img src="hos2.jpg"></div>
+                <div class="swiper-slide"><img src="hos5.jpg"></div>
+            </div>
+        </div>
+
+        <!-- TEXT SLIDER -->
+
+        <div class="swiper textSwiper">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                    <h1>Welcome to H-Med Care</h1>
+                    <p>World-class medical care with advanced technology.</p>
+                </div>
+
+                <div class="swiper-slide">
+                    <h1>24/7 Emergency Care</h1>
+                    <p>Our doctors are ready every minute to save lives.</p>
+                </div>
+
+                <div class="swiper-slide">
+                    <h1>Specialized Doctors</h1>
+                    <p>Treatment by highly trained specialists.</p>
+                </div>
+
+                <div class="swiper-slide">
+                    <h1>Modern Facilities</h1>
+                    <p>Advanced labs, scanners, OT & high-tech equipment.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+<!-- ADD PATIENT SECTION -->
+
+
+<div class="add" id="add">
+    <section class="form-section">
+        <h1>Add Patient</h1>
+
+        <form id="patientForm">
+            <input type="text" id="pname" placeholder="Enter Patient Name" required>
+            <input type="number" id="page" placeholder="Enter Age" required>
+            <input type="date" id="pdob" placeholder="Select Date of Birth" required>
+
+            <select id="pgender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Others">Others</option>
+            </select>
+
+            <input type="text" id="pdisease" placeholder="Enter Disease" required>
+
+            <select id="pstatus" required>
+                <option value="" disabled selected>Select Status</option>
+                <option value="Admitted">Admitted</option>
+                <option value="Discharged">Discharged</option>
+            </select>
+
+            <button type="submit">Add Patient</button>
+        </form>
+
+        <p id="msg"></p>
+    </section>
+</div>
+
+<!-- ========================================= -->
+        <!-- ADMIT / DISCHARGE SECTION -->
+<!-- ========================================= -->
+    <div class="discharge">
+        <section id="admit" class="form-section">
+            <div class="bg-box">
+                <div class="form-container">
+                    <h1>Admit / Discharge Patient</h1>
+
+                    <form id="admitForm">
+                        <input type="text" id="psearch" placeholder="Enter Patient Name" required>
+
+                        <select id="pstatus">
+                            <option value="Admitted">Admit</option>
+                            <option value="Discharged">Discharge</option>
+                        </select>
+
+                        <button type="submit">Update Status</button>
+                    </form>
+
+                    <p id="admitMsg"></p>
+                </div>
+            </div>
+        </section>   
+    </div>
+        
+
+
+
+<!-- ========================================= -->
+<!-- DOCTORS LIST SECTION -->
+<!-- ========================================= -->
+<section id="doctors" class="doctors-section">
+    <h1 class="section-title">Our Doctors</h1>
+
+    <div class="doctor-container">
+
+       <div class="doctor-card fade-up">
+    <img src="doc1.jpg" alt="">
+    <h2>Dr. Harini</h2>
+    <p class="spec">Cardiologist</p>
+
+    <div class="stars">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+    </div>
+
+    <div class="line"></div>
+    <p class="info">10+ Years Experience</p>
+</div>
+
+<div class="doctor-card fade-up">
+    <img src="doc2.jpg" alt="">
+    <h2>Dr. Vijay</h2>
+    <p class="spec">Neurologist</p>
+
+    <div class="stars">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+    </div>
+
+    <div class="line"></div>
+    <p class="info">12+ Years Experience</p>
+</div>
+
+<div class="doctor-card fade-up">
+    <img src="doc3.jpg" alt="">
+    <h2>Dr. joice Mary</h2>
+    <p class="spec">Orthopedic Surgeon</p>
+
+    <div class="stars">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+    </div>
+
+    <div class="line"></div>
+    <p class="info">8+ Years Experience</p>
+</div>
+
+<div class="doctor-card fade-up">
+    <img src="doc4.jpg" alt="">
+    <h2>Dr. Priya Sharma</h2>
+    <p class="spec">Pediatrician</p>
+
+    <div class="stars">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+    </div>
+
+    <div class="line"></div>
+    <p class="info">6+ Years Experience</p>
+</div>
+
+<div class="doctor-card fade-up">
+    <img src="doc5.jpg" alt="">
+    <h2>Dr. Narmatha</h2>
+    <p class="spec">Dermatologist</p>
+
+    <div class="stars">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+    </div>
+
+    <div class="line"></div>
+    <p class="info">9+ Years Experience</p>
+</div>
+
+<div class="doctor-card fade-up">
+    <img src="doc6.jpg" alt="">
+    <h2>Dr. Subhiksha</h2>
+    <p class="spec">Neurologist</p>
+
+    <div class="stars">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+    </div>
+
+    <div class="line"></div>
+        <p class="info">7+ Years Experience</p>
+    </div>
+
+
+    </div>
+</section>
+
+
+<!-- ========================================= -->
+<!-- APPOINTMENTS SECTION -->
+<!-- ========================================= -->
+   <section id="appointment">
+    
+    <div class="appoint-box">
+        <h1>Book Appointment</h1>
+
+        <form id="appointForm">
+            <input type="text" id="aname" placeholder="Patient Name" required>
+            <input type="text" id="adoctor" placeholder="Doctor Name" required>
+            <input type="date" id="adate" required>
+            <button type="submit">Book Appointment</button>
+        </form>
+
+        <p id="appointMsg"></p>
+    </div>
+
+</section>
+
+
+
+<!-- ========================================= -->
+<!-- GENERATE BILL SECTION -->
+<!-- ========================================= -->
+
+    <div class="bill">
+        <section id="bill" class="form-section">
+            <h1>Generate Bill</h1>
+
+            <form id="billForm">
+                <input type="text" id="bname" placeholder="Patient Name" required>
+                <input type="number" id="broom" placeholder="Room Charges" required>
+                <input type="number" id="bdoctor" placeholder="Doctor Fees" required>
+                <input type="number" id="bmedicine" placeholder="Medicine Cost" required>
+
+                <button type="submit">Generate Bill</button>
+            </form>
+
+            <p id="billMsg"></p>
+
+            <div id="billOutput" class="bill-box"></div>
+        </section>
+    </div>
+
+  
+
+
+
+<!-- ================= SEARCH PATIENTS ================= -->
+<section id="search" class="section">
+    <h2 class="section-title">
+        <i class="fa-solid fa-magnifying-glass"></i> Search Patients
+    </h2>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by Name / ID / Disease">
+        <button onclick="searchPatients()" class="search-btn">
+            <i class="fa-solid fa-search"></i> Search
+        </button>
+    </div>
+
+    <div class="filter-box">
+        <select id="filterType" onchange="searchPatients()">
+            <option value="all">All Records</option>
+            <option value="admitted">Admitted</option>
+            <option value="discharged">Discharged</option>
+        </select>
+
+    </div>
+
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>DOB</th>
+                <th>Disease</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="resultsBody">
+            <!-- JS inserts searched results -->
+        </tbody>
+    </table>
+</section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
